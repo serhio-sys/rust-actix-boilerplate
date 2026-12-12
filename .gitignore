@@ -2,5 +2,6 @@
 .env
 .db.env
 .app.env
-file_storage
+.worker.env
+.rabbit.env
 .docker/.ssh/*

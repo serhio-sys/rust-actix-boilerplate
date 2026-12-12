@@ -1,0 +1,13 @@
+[package]
+name = "shared"
+version.workspace = true
+edition.workspace = true
+
+[lib]
+name = "shared"
+path = "shared.rs"
+
+[dependencies]
+actix-web.workspace = true
+serde.workspace = true
+utoipa.workspace = true

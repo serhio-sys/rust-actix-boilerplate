@@ -1,11 +1,13 @@
 [package]
 name = "config"
-version = "0.1.0"
-edition = "2021"
+version.workspace = true
+edition.workspace = true
 
 [lib]
 name = "config"
 path = "config.rs"
 
 [dependencies]
-rust-commons = { git = "ssh://git@github.com/serhio-sys/rust-commons.git", branch = "main" }
+dotenvy.workspace = true
+log.workspace = true
+once_cell.workspace = true

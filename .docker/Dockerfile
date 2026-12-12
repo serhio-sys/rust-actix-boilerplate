@@ -1,21 +1,29 @@
-## Deploy
-FROM ubuntu:22.04
+# Build
+FROM rust:1-bookworm AS builder
 
-## Copy compiled runnable file
-COPY target/release/server /usr/local/bin/rust-app/server 
+RUN apt-get update \
+    && apt-get install -y --no-install-recommends cmake \
+    && rm -rf /var/lib/apt/lists/*
 
-## Copy migrations
-COPY internal/infra/database/migrations /usr/local/bin/rust-app/migrations
+WORKDIR /build
+COPY . .
+RUN cargo build --release --bin server
 
-## Copy env file
-COPY .docker/env/.app.env /usr/local/bin/rust-app/.env
+# Runtime
+FROM debian:bookworm-slim
 
-## Dependencies related to postgreSQL
-RUN apt-get update && apt-get install -y libpq-dev
-RUN apt-get update && apt-get install libc6
+RUN apt-get update \
+    && apt-get install -y --no-install-recommends ca-certificates \
+    && rm -rf /var/lib/apt/lists/*
 
+RUN useradd --create-home --uid 1000 appuser
+
+WORKDIR /usr/local/bin/rust-app
+COPY --from=builder /build/target/release/server ./server
+
+RUN chown -R appuser:appuser /usr/local/bin/rust-app
+
+USER appuser
 EXPOSE 8080
-
-WORKDIR /usr/local/bin/rust-app/
 
 CMD ["./server"]

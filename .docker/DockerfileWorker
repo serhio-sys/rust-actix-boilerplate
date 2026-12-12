@@ -1,0 +1,29 @@
+# Build
+FROM rust:1-bookworm AS builder
+
+RUN apt-get update \
+    && apt-get install -y --no-install-recommends cmake \
+    && rm -rf /var/lib/apt/lists/*
+
+WORKDIR /build
+COPY . .
+RUN cargo build --release --bin worker
+
+# Runtime
+FROM debian:bookworm-slim
+
+RUN apt-get update \
+    && apt-get install -y --no-install-recommends ca-certificates \
+    && rm -rf /var/lib/apt/lists/*
+
+RUN useradd --create-home --uid 1000 worker
+
+WORKDIR /usr/local/bin/rust-worker
+COPY --from=builder /build/target/release/worker ./worker
+COPY templates ./templates
+
+RUN chown -R worker:worker /usr/local/bin/rust-worker
+
+USER worker
+
+CMD ["./worker"]

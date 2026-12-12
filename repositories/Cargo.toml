@@ -1,0 +1,17 @@
+[package]
+name = "repositories"
+version.workspace = true
+edition.workspace = true
+
+[lib]
+name = "repositories"
+path = "repositories.rs"
+
+[dependencies]
+chrono.workspace = true
+diesel.workspace = true
+models = { path = "../models" }
+pq-sys.workspace = true
+r2d2.workspace = true
+thiserror.workspace = true
+uuid.workspace = true
