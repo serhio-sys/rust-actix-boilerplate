@@ -1,0 +1,9 @@
+target
+.git
+.github
+.docker/env/.app.env
+.docker/env/.db.env
+.docker/env/.worker.env
+.docker/env/.rabbit.env
+.env
+*.log

@@ -1,0 +1,43 @@
+[package]
+name = "app"
+version.workspace = true
+edition.workspace = true
+
+[lib]
+name = "app"
+path = "app.rs"
+
+[[bin]]
+name = "server"
+path = "cmd/server/main.rs"
+
+[[bin]]
+name = "worker"
+path = "cmd/worker/main.rs"
+
+[dependencies]
+actix-cors.workspace = true
+actix-web.workspace = true
+actix-ws.workspace = true
+bcrypt.workspace = true
+config = { path = "../config" }
+diesel.workspace = true
+diesel_migrations.workspace = true
+env_logger.workspace = true
+futures-util.workspace = true
+lapin.workspace = true
+log.workspace = true
+models = { path = "../models" }
+queue = { path = "../queue" }
+repositories = { path = "../repositories" }
+serde.workspace = true
+serde_json.workspace = true
+services = { path = "../services" }
+shared = { path = "../shared" }
+thiserror.workspace = true
+tokio.workspace = true
+utoipa.workspace = true
+utoipa-swagger-ui.workspace = true
+uuid.workspace = true
+validator.workspace = true
+websocket = { path = "../websocket" }

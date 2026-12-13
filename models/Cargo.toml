@@ -1,0 +1,17 @@
+[package]
+name = "models"
+version.workspace = true
+edition.workspace = true
+
+[lib]
+name = "models"
+path = "models.rs"
+
+[dependencies]
+chrono.workspace = true
+diesel.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+utoipa.workspace = true
+uuid.workspace = true
+validator.workspace = true

@@ -1,0 +1,24 @@
+[package]
+name = "services"
+version.workspace = true
+edition.workspace = true
+
+[lib]
+name = "services"
+path = "services.rs"
+
+[dependencies]
+bcrypt.workspace = true
+chrono.workspace = true
+config = { path = "../config" }
+diesel.workspace = true
+handlebars.workspace = true
+jsonwebtoken.workspace = true
+lettre.workspace = true
+log.workspace = true
+models = { path = "../models" }
+repositories = { path = "../repositories" }
+reqwest.workspace = true
+serde.workspace = true
+thiserror.workspace = true
+uuid.workspace = true
