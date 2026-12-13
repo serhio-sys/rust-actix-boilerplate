@@ -11,3 +11,4 @@ path = "config.rs"
 dotenvy.workspace = true
 log.workspace = true
 once_cell.workspace = true
+url.workspace = true

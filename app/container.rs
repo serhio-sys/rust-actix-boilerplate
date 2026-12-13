@@ -139,6 +139,7 @@ fn seed_dummy_user(user_repository: &UserRepository) -> Result<(), Box<dyn Error
 
 fn ensure_admin(user_repository: &UserRepository) -> Result<(), Box<dyn Error + Send + Sync>> {
     if user_repository.count_admins()? > 0 {
+        log::debug!("an admin user already exists; skipping default admin creation");
         return Ok(());
     }
 

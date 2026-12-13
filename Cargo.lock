@@ -859,6 +859,7 @@ dependencies = [
  "dotenvy",
  "log",
  "once_cell",
+ "url",
 ]
 
 [[package]]

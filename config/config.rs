@@ -103,17 +103,21 @@ impl Configuration {
         configuration
     }
 
-    // shortcut: credentials must be URL-safe; switch to a URL builder if passwords
-    // may contain reserved characters.
     pub fn database_url(&self) -> String {
-        format!(
-            "postgres://{}:{}@{}:{}/{}?sslmode=disable",
-            self.database_user,
-            self.database_password,
-            self.database_host,
-            self.database_port,
-            self.database_name
-        )
+        let mut url = url::Url::parse("postgres://localhost").expect("valid base database URL");
+
+        url.set_username(&self.database_user)
+            .expect("cannot set database user");
+        url.set_password(Some(&self.database_password))
+            .expect("cannot set database password");
+        url.set_host(Some(&self.database_host))
+            .expect("invalid DATABASE_HOST");
+        url.set_port(Some(self.database_port))
+            .expect("invalid DATABASE_PORT");
+        url.set_path(&self.database_name);
+        url.query_pairs_mut().append_pair("sslmode", "disable");
+
+        url.to_string()
     }
 }
 
@@ -144,4 +148,42 @@ fn required(key: &str) -> String {
 
 fn optional(key: &str, fallback: &str) -> String {
     env::var(key).unwrap_or_else(|_| fallback.to_owned())
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    fn configuration() -> Configuration {
+        Configuration {
+            database_host: "localhost".to_owned(),
+            database_port: 5432,
+            database_name: "my db".to_owned(),
+            database_user: "user@example.com".to_owned(),
+            database_password: "p@ss:word/with?reserved#chars".to_owned(),
+            jwt_secret: "secret".to_owned(),
+            jwt_ttl: 60,
+            admin_email: "admin@example.com".to_owned(),
+            admin_password: "admin-password".to_owned(),
+            create_drop_mode: false,
+            port: 8080,
+            allowed_cors_origins: vec![],
+            rabbitmq_url: None,
+            oauth: OAuthConfig::default(),
+        }
+    }
+
+    #[test]
+    fn database_url_encodes_reserved_credentials_and_database_name() {
+        let raw = configuration().database_url();
+
+        assert!(raw.contains("user%40example.com"));
+        assert!(raw.contains("p%40ss%3Aword%2Fwith%3Freserved%23chars"));
+        assert!(raw.contains("@localhost:5432/my%20db"));
+        assert!(raw.contains("sslmode=disable"));
+
+        let url = url::Url::parse(&raw).unwrap();
+        assert_eq!(url.host_str(), Some("localhost"));
+        assert_eq!(url.port(), Some(5432));
+    }
 }

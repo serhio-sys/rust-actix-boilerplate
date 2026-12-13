@@ -37,6 +37,7 @@ lettre = { version = "0.11", default-features = false, features = [
 ] }
 log = "0.4"
 once_cell = "1"
+url = "2"
 # libpq is compiled from source so `cargo run` works without a system PostgreSQL client.
 # shortcut: no PostgreSQL TLS (the connection URL uses sslmode=disable); switch to
 # system libpq + openssl if the database requires encrypted connections.
